@@ -4,6 +4,9 @@
     <_LastSelectedProfileId>E:\Files\Visual Studio Projects\NetworkStatusMonitor\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="Forms\AboutFrm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\MainFrm.cs">
       <SubType>Form</SubType>
     </Compile>

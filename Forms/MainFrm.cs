@@ -1,7 +1,8 @@
+using System;
 using System.Net.NetworkInformation;
-using System.Reflection;
 using System.Text.RegularExpressions;
 using Windows.Networking.Connectivity;
+using NetworkStatusMonitor.Framework;
 
 namespace NetworkStatusMonitor
 {
@@ -26,6 +27,7 @@ namespace NetworkStatusMonitor
 
         private void MainFrm_Load(object sender, EventArgs e)
         {
+            this.Text = Assembly.GetTitle();
             RefreshAdapters();
         }
 
@@ -39,7 +41,7 @@ namespace NetworkStatusMonitor
                 AdapterBx.Items.Add(adapter.Description);
             }
         }
-        
+
         private void LogStatus(StatusTypes newStatus)
         {
             m_currentStatus = newStatus;
@@ -242,7 +244,7 @@ namespace NetworkStatusMonitor
                     newStatus = StatusTypes.Disconnected;
                 }
 
-                if ( newStatus != m_currentStatus)
+                if (newStatus != m_currentStatus)
                 {
                     LogStatus(newStatus);
                     m_durationTime = new TimeSpan();
@@ -269,6 +271,12 @@ namespace NetworkStatusMonitor
                     }
                 }
             }
+        }
+
+        private void AboutMenuItem_Click(object sender, EventArgs e)
+        {
+            AboutFrm aboutFrm = new AboutFrm();
+            aboutFrm.Show();
         }
     }
 }

@@ -43,11 +43,16 @@
             ClearBtn = new Button();
             StatusTmr = new System.Windows.Forms.Timer(components);
             DurationTmr = new System.Windows.Forms.Timer(components);
+            MenuCtrl = new MenuStrip();
+            AboutMenuItem = new ToolStripMenuItem();
+            MainGroupBx = new GroupBox();
+            MenuCtrl.SuspendLayout();
+            MainGroupBx.SuspendLayout();
             SuspendLayout();
             // 
             // AdapterLbl
             // 
-            AdapterLbl.Location = new Point(12, 12);
+            AdapterLbl.Location = new Point(6, 19);
             AdapterLbl.Name = "AdapterLbl";
             AdapterLbl.Size = new Size(100, 25);
             AdapterLbl.TabIndex = 0;
@@ -59,14 +64,14 @@
             AdapterBx.DropDownStyle = ComboBoxStyle.DropDownList;
             AdapterBx.Font = new Font("Segoe UI", 9.75F);
             AdapterBx.FormattingEnabled = true;
-            AdapterBx.Location = new Point(115, 12);
+            AdapterBx.Location = new Point(112, 19);
             AdapterBx.Name = "AdapterBx";
-            AdapterBx.Size = new Size(326, 25);
+            AdapterBx.Size = new Size(323, 25);
             AdapterBx.TabIndex = 1;
             // 
             // StatusBtn
             // 
-            StatusBtn.Location = new Point(447, 12);
+            StatusBtn.Location = new Point(441, 19);
             StatusBtn.Name = "StatusBtn";
             StatusBtn.Size = new Size(100, 25);
             StatusBtn.TabIndex = 2;
@@ -80,7 +85,7 @@
             LogList.Columns.AddRange(new ColumnHeader[] { TypeColumn, StatusColumn, TimeColumn, DurationColumn });
             LogList.FullRowSelect = true;
             LogList.GridLines = true;
-            LogList.Location = new Point(12, 43);
+            LogList.Location = new Point(6, 50);
             LogList.Name = "LogList";
             LogList.Size = new Size(535, 215);
             LogList.TabIndex = 3;
@@ -109,7 +114,7 @@
             // 
             // MonitorBtn
             // 
-            MonitorBtn.Location = new Point(12, 264);
+            MonitorBtn.Location = new Point(6, 271);
             MonitorBtn.Name = "MonitorBtn";
             MonitorBtn.Size = new Size(200, 30);
             MonitorBtn.TabIndex = 4;
@@ -119,7 +124,7 @@
             // 
             // SaveBtn
             // 
-            SaveBtn.Location = new Point(218, 264);
+            SaveBtn.Location = new Point(212, 271);
             SaveBtn.Name = "SaveBtn";
             SaveBtn.Size = new Size(200, 30);
             SaveBtn.TabIndex = 5;
@@ -129,7 +134,7 @@
             // 
             // ClearBtn
             // 
-            ClearBtn.Location = new Point(424, 263);
+            ClearBtn.Location = new Point(418, 270);
             ClearBtn.Name = "ClearBtn";
             ClearBtn.Size = new Size(123, 30);
             ClearBtn.TabIndex = 6;
@@ -145,26 +150,58 @@
             // 
             DurationTmr.Tick += DurationTmr_Tick;
             // 
+            // MenuCtrl
+            // 
+            MenuCtrl.Items.AddRange(new ToolStripItem[] { AboutMenuItem });
+            MenuCtrl.Location = new Point(0, 0);
+            MenuCtrl.Name = "MenuCtrl";
+            MenuCtrl.Size = new Size(574, 24);
+            MenuCtrl.TabIndex = 7;
+            MenuCtrl.Text = "menuStrip1";
+            // 
+            // AboutMenuItem
+            // 
+            AboutMenuItem.Name = "AboutMenuItem";
+            AboutMenuItem.Size = new Size(52, 20);
+            AboutMenuItem.Text = "About";
+            AboutMenuItem.Click += AboutMenuItem_Click;
+            // 
+            // MainGroupBx
+            // 
+            MainGroupBx.Controls.Add(AdapterLbl);
+            MainGroupBx.Controls.Add(ClearBtn);
+            MainGroupBx.Controls.Add(AdapterBx);
+            MainGroupBx.Controls.Add(SaveBtn);
+            MainGroupBx.Controls.Add(StatusBtn);
+            MainGroupBx.Controls.Add(MonitorBtn);
+            MainGroupBx.Controls.Add(LogList);
+            MainGroupBx.Location = new Point(12, 27);
+            MainGroupBx.Name = "MainGroupBx";
+            MainGroupBx.Size = new Size(550, 310);
+            MainGroupBx.TabIndex = 8;
+            MainGroupBx.TabStop = false;
+            // 
             // MainFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(559, 305);
-            Controls.Add(ClearBtn);
-            Controls.Add(SaveBtn);
-            Controls.Add(MonitorBtn);
-            Controls.Add(LogList);
-            Controls.Add(StatusBtn);
-            Controls.Add(AdapterBx);
-            Controls.Add(AdapterLbl);
+            ClientSize = new Size(574, 346);
+            Controls.Add(MainGroupBx);
+            Controls.Add(MenuCtrl);
+            ForeColor = Color.Black;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MainMenuStrip = MenuCtrl;
             MaximizeBox = false;
             Name = "MainFrm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ItsBrank's Network Status Monitor";
             Load += MainFrm_Load;
+            MenuCtrl.ResumeLayout(false);
+            MenuCtrl.PerformLayout();
+            MainGroupBx.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -182,5 +219,8 @@
         private Button ClearBtn;
         private System.Windows.Forms.Timer StatusTmr;
         private System.Windows.Forms.Timer DurationTmr;
+        private MenuStrip MenuCtrl;
+        private ToolStripMenuItem AboutMenuItem;
+        private GroupBox MainGroupBx;
     }
 }
